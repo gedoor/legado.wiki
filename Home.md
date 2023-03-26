@@ -1,1 +1,1 @@
-Welcome to the legado wiki!
+常见问题
