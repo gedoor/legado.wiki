@@ -21,14 +21,14 @@ function method(arg) {
 
 ```
 ## 执行
-## [eval](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/eval)函数
+### [eval](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/eval)函数
 
 `eval()` 函数会将传入的字符串当做 JavaScript 代码进行执行，不过速度较慢，有可能的话建议使用{{}}规则
 ```js
 eval(String(source.bookSourceComment))
 eval(String(java.importScript(url)))
 ```
-## {{}}规则
+### {{}}规则
 > 注意书源某些字段不支持该规则  
 > 阅读内部会将该规则替换成表达式的返回值，相当于手动复制粘贴
 
@@ -36,7 +36,7 @@ eval(String(java.importScript(url)))
 {{source.bookSourceComment}}
 {{java.importScript(url)}}
 ```
-## [call](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/call) [apply](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/apply)
+### [call](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/call) [apply](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/apply)
 
 ```js
 method.call(this, "call 方法")
