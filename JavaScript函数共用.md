@@ -1,6 +1,6 @@
 > 为了减少重复的JavaScript，提供常用的函数共用方法
 
-> 推荐使用jsLib和apply/call方法，片段只会执行一次，保存在JS上下文中
+> 推荐使用jsLib和apply/call方法，片段只会执行一次，变量函数会保存在JS上下文中
 
 ## 存放函数片段
 * 在线文件托管
@@ -29,7 +29,9 @@ eval(String(source.bookSourceComment))
 eval(String(java.importScript(url)))
 ```
 ## {{}}规则
-> 注意书源某些字段不支持该规则
+> 注意书源某些字段不支持该规则  
+> 阅读内部会将该规则替换成表达式的返回值，相当于手动复制粘贴
+
 ```js
 {{source.bookSourceComment}}
 {{java.importScript(url)}}
