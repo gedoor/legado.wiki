@@ -1,14 +1,14 @@
-> 为了减少重复的JavaScript，提供常用的函数共用方法
+> 为了减少重复的JavaScript代码，提供常用的函数共用方法
 
-> 推荐使用jsLib和apply/call方法，片段只会执行一次，变量函数会保存在JS上下文中
+> 推荐使用jsLib规则，片段只会执行一次，变量函数会保存在JS上下文中
 
 ## 存放函数片段
 * 在线文件托管
 * 本地文件
 * 书源的备注字段`bookSourceComment`
 * 书源的[jsLib](https://github.com/gedoor/legado/tree/master/app/src/main/assets/help/ruleHelp.md)字段
->> 阅读版本需要大于3.23.0503  
->> 需要注意的是如果直接填写js，jsLib的js上下文中**没有**阅读定义的变量，如`java`, `cache`等，需要使用`call` `apply`动态更改。例
+> 阅读版本需要大于3.23.0503  
+> 需要注意的是如果直接填写js，jsLib的js上下文中**没有**阅读定义的变量，如`java`, `cache`等，需要使用如下方法获取。例
 ```js
 function method(arg) {
   // 从上下文获取java cache source 变量
@@ -27,20 +27,23 @@ function method(arg) {
 ```js
 eval(String(source.bookSourceComment))
 eval(String(java.importScript(url)))
+
+method(arg)
 ```
 ### {{}}规则
-> 注意书源某些字段不支持该规则  
-> 阅读内部会将该规则替换成表达式的返回值，相当于手动复制粘贴
+* 注意书源的`书籍列表规则`和`目录列表规则`不支持该规则  
+* 阅读内部会将该规则替换成表达式的返回值，相当于手动复制粘贴
 
 ```js
 {{source.bookSourceComment}}
 {{java.importScript(url)}}
+
+method(arg)
 ```
-### [call](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/call) [apply](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/apply)
+### jsLib规则
 
 ```js
-method.call(this, "call 方法")
-method.apply(this, ["apply 方法"])
+method(arg)
 ```
 
 
