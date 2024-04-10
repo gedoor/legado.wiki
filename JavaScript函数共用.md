@@ -6,7 +6,7 @@
 * 在线文件托管
 * 本地文件
 * 书源的备注字段`bookSourceComment`
-* 书源的[jsLib](https://github.com/gedoor/legado/tree/master/app/src/main/assets/help/ruleHelp.md)字段
+* 书源的[jsLib](https://github.com/gedoor/legado/tree/master/app/src/main/assets/web/help/ruleHelp.md)字段
 > 阅读版本需要大于3.23.0503  
 > 需要注意的是如果直接填写js，jsLib的js上下文中**没有**阅读定义的变量，如`java`, `cache`等，需要使用如下方法获取。例
 ```js
